@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{paracol}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=2pt}
+
+% ================= COLORS =================
+\definecolor{accent}{RGB}{25,136,206}
+\definecolor{textgray}{RGB}{60,60,60}
+\definecolor{sidebarbg}{RGB}{225,232,240}
+
+\hypersetup{colorlinks=true,urlcolor=accent}
+
+% ================= SECTION STYLE =================
+\titleformat{\section}
+  {\Large\bfseries\color{accent}}
+  {}{0pt}{}[\vspace{4pt}\hrule\vspace{6pt}]
+
+% ================= SIDEBAR HEADING =================
+\newcommand{\sidehead}[1]{%
+  \vspace{8pt}%
+  {\bfseries\color{accent} #1}\par
+  \vspace{2pt}\rule{\linewidth}{0.4pt}\vspace{4pt}%
+}
+
+% ================= LANGUAGE PROFICIENCY BOXES =================
+\newcommand{\langbox}[1]{%
+  \tikz[baseline=-0.5ex]{
+    \foreach \i in {1,...,5}{
+      \ifnum\i>#1
+        \draw[accent, line width=0.4pt] (0.25*\i,0) rectangle +(0.18,0.18);
+      \else
+        \filldraw[accent] (0.25*\i,0) rectangle +(0.18,0.18);
+      \fi
+    }
+  }%
+}
+
+\newcommand{\lang}[2]{%
+  \textbf{#1}\hfill \langbox{#2}\par
+}
+
+% ================= FULL LEFT BACKGROUND (HALF PAGE, ALL PAGES) =================
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[sidebarbg]
+      (current page.north west)
+      rectangle
+      ([xshift=0.50\paperwidth]current page.south west);
+  \end{tikzpicture}
+}
+
+\begin{document}
+
+\begin{paracol}{2}
+\setlength{\columnsep}{1.2cm}
+\setcolumnwidth{0.33\textwidth,0.67\textwidth}
+
+% ================= LEFT COLUMN =================
+\switchcolumn[0]*
+
+% ---- PHOTO ----
+\begin{center}
+\begin{tikzpicture}
+  \clip (0,0) circle (2cm);
+  \node at (0,0)
+    {\includegraphics[width=4cm,height=4cm,keepaspectratio]{assets/crop_001.png}};
+  \draw[accent,line width=0.6pt] (0,0) circle (2cm);
+\end{tikzpicture}
+\end{center}
+\vspace{6pt}
+
+{\Huge\bfseries Illia Solohub}\par
+{\large Junior developer}\par
+\vspace{10pt}
+
+\sidehead{Personal details}
+\textbf{Email address}\\
+\href{mailto:illa98994@gmail.com}{illa98994@gmail.com}\par
+
+\textbf{Phone number}\\
++41 76 270 73 02\par
+
+\textbf{Address}\\
+Rankstrasse 32\\
+8302 Kloten\par
+
+\sidehead{Skills}
+\begin{itemize}
+  \item Strong problem-solving and analytical skills
+  \item Excellent communication and teamwork abilities
+  \item Adaptability and eagerness to learn new technologies
+  \item Time management skills
+\end{itemize}
+
+\sidehead{Languages}
+\lang{Ukrainian}{5}
+\lang{English}{4}
+\lang{German}{3}
+\lang{Russian}{4}
+
+\sidehead{Qualities}
+\begin{itemize}
+  \item C++ proficiency, Git, fluid simulations
+  \item Data Structures \& Algorithms
+  \item Memory Management
+  \item Database Management
+  \item SQL proficiency
+\end{itemize}
+
+% ================= RIGHT COLUMN =================
+\switchcolumn
+
+\section*{Profile}
+Motivated and enthusiastic computer science student seeking a junior developer or intern position to utilize my programming skills and passion for software development.\par
+GitHub: \href{https://github.com/Mimkaa}{https://github.com/Mimkaa}
+
+\section*{Education}
+\textbf{Sep 2020 -- Jun 2024}\hfill \textbf{Bachelor degree}\par
+National Technical University of Ukraine ``Kyiv Polytechnic Institute'', Kyiv\par
+Automation and computer-integrated technologies\par
+
+\vspace{6pt}
+\textbf{Sep 2023 -- Present}\hfill \textbf{Bachelor degree}\par
+University of Basel, Basel\par
+Computer Science\par
+
+\section*{Projects}
+
+\textbf{Jan 2024 -- Jun 2024}\hfill \textbf{Graduation thesis}\par
+National Technical University of Ukraine ``Kyiv Polytechnic Institute'', Kyiv\par
+Designed and implemented an object recognition system.\par
+
+\begin{itemize}
+  \item Developed a simple 3D graphics engine using DirectX 11
+  \item Built CNN-based object recognition system
+  \item Evaluated precision, recall, accuracy, F1 score
+  \item Dataset normalization and augmentation
+  \item Git-based development workflow
+\end{itemize}
+
+\newpage
+
+\section*{Project}
+\textbf{Jan 2022 -- Jun 2022}\hfill \textbf{Full-Stack Web Application Development}\par
+JetSoftPro\par
+
+\begin{itemize}
+  \item Python OOP development
+  \item Docker deployment on Linux
+  \item Flask REST APIs with Swagger
+  \item PostgreSQL, MongoDB, SQLite
+  \item JWT authentication
+  \item CI/CD pipelines
+\end{itemize}
+
+Project link: \href{https://github.com/Mimkaa}{https://github.com/Mimkaa}
+
+\section*{Courses}
+\textbf{Jun 2022}\hfill JetSoftPro\par
+Python (with Odoo training development), 6-month course
+
+\section*{Certificates}
+\begin{itemize}
+  \item Jun 2022 — Python Development with Odoo
+  \item Jul 2021 — TOEFL
+\end{itemize}
+
+\section*{References}
+\textbf{Nataliia Dyshko}\par
+JetSoftPro, Kyiv\par
++380 93 564 65 77,\ \href{mailto:info@jetsoftpro.com}{info@jetsoftpro.com}
+
+\end{paracol}
+
+\end{document}
